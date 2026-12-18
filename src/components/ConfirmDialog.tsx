@@ -1,5 +1,5 @@
 import React from 'react';
-import {AlertTriangle, X} from 'lucide-react';
+import {AlertTriangle, CircleHelp, X} from 'lucide-react';
 
 interface ConfirmDialogProps {
   open: boolean;
@@ -9,6 +9,7 @@ interface ConfirmDialogProps {
   cancelLabel?: string;
   variant?: 'danger' | 'primary';
   busy?: boolean;
+  error?: string;
   onConfirm: () => void;
   onCancel: () => void;
 }
@@ -21,6 +22,7 @@ export const ConfirmDialog: React.FC<ConfirmDialogProps> = ({
   cancelLabel = 'Annuler',
   variant = 'danger',
   busy = false,
+  error,
   onConfirm,
   onCancel,
 }) => {
@@ -34,7 +36,7 @@ export const ConfirmDialog: React.FC<ConfirmDialogProps> = ({
       aria-labelledby="confirm-dialog-title"
       aria-describedby="confirm-dialog-message"
     >
-      <div className="relative w-full max-w-md rounded-2xl border border-[#E2E8F0] bg-white p-6">
+      <div className="relative max-h-[calc(100dvh-2rem)] w-full max-w-md overflow-y-auto rounded-2xl border border-[#E2E8F0] bg-white p-5 sm:p-6">
         <button
           type="button"
           onClick={onCancel}
@@ -53,7 +55,11 @@ export const ConfirmDialog: React.FC<ConfirmDialogProps> = ({
                 : 'bg-[#CCFBF1] text-[#0F766E]'
             }`}
           >
-            <AlertTriangle className="h-5 w-5" />
+            {variant === 'danger' ? (
+              <AlertTriangle className="h-5 w-5" />
+            ) : (
+              <CircleHelp className="h-5 w-5" />
+            )}
           </div>
           <div>
             <h3
@@ -68,15 +74,24 @@ export const ConfirmDialog: React.FC<ConfirmDialogProps> = ({
             >
               {message}
             </p>
+            {error && (
+              <p
+                role="alert"
+                className="mt-3 flex items-start gap-2 rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-xs font-medium text-[#DC2626]"
+              >
+                <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" />
+                <span>{error}</span>
+              </p>
+            )}
           </div>
         </div>
 
-        <div className="mt-6 flex items-center justify-end gap-3 border-t border-[#E2E8F0] pt-4">
+        <div className="mt-6 flex flex-col-reverse gap-2 border-t border-[#E2E8F0] pt-4 sm:flex-row sm:items-center sm:justify-end sm:gap-3">
           <button
             type="button"
             disabled={busy}
             onClick={onCancel}
-            className="rounded-lg border border-[#E2E8F0] bg-white px-4 py-2 text-sm font-medium text-[#64748B] transition-colors hover:bg-slate-50"
+            className="w-full rounded-lg border border-[#E2E8F0] bg-white px-4 py-2 text-sm font-medium text-[#64748B] transition-colors hover:bg-slate-50 sm:w-auto"
           >
             {cancelLabel}
           </button>
@@ -84,7 +99,7 @@ export const ConfirmDialog: React.FC<ConfirmDialogProps> = ({
             type="button"
             disabled={busy}
             onClick={onConfirm}
-            className={`rounded-lg px-4 py-2 text-sm font-semibold text-white transition-colors disabled:opacity-50 ${
+            className={`w-full rounded-lg px-4 py-2 text-sm font-semibold text-white transition-colors disabled:opacity-50 sm:w-auto ${
               variant === 'danger'
                 ? 'bg-[#DC2626] hover:bg-red-700'
                 : 'bg-[#0D9488] hover:bg-[#0F766E]'

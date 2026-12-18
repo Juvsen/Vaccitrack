@@ -258,7 +258,7 @@ export default function App() {
     activePage === 'calendrier' || activePage === 'parametres';
 
   return (
-    <div className="min-h-screen bg-[#F5F8FA] text-[#1E293B] flex">
+    <div className="flex min-h-screen min-w-0 bg-[#F5F8FA] text-[#1E293B]">
       {/* Mobile Sidebar Backdrop */}
       {mobileMenuOpen && (
         <div
@@ -366,9 +366,9 @@ export default function App() {
       </aside>
 
       {/* Main Content */}
-      <div className="flex min-h-screen flex-1 flex-col lg:pl-[260px]">
+      <div className="flex min-h-screen min-w-0 flex-1 flex-col lg:pl-[260px]">
         {/* Topbar */}
-        <header className="no-print flex flex-wrap items-center justify-between gap-4 border-b border-[#E2E8F0] bg-white px-5 py-4 lg:px-8">
+        <header className="no-print flex flex-wrap items-center justify-between gap-3 border-b border-[#E2E8F0] bg-white px-3 py-3 sm:px-5 sm:py-4 lg:px-8">
           <div className="flex items-center gap-3">
             <button
               type="button"
@@ -423,7 +423,7 @@ export default function App() {
         </header>
 
         {/* Main Viewport */}
-        <main className="flex-1 p-5 lg:p-8">
+        <main className="min-w-0 flex-1 p-3 sm:p-5 lg:p-8">
           {loading ? (
             <div className="rounded-xl border border-[#E2E8F0] bg-white p-10 text-center text-sm text-[#64748B]">
               Chargement du carnet de vaccination hors ligne...
@@ -553,7 +553,8 @@ export default function App() {
       {toastMessage && (
         <div
           role="status"
-          className="no-print fixed bottom-5 right-5 z-50 flex items-center gap-2.5 rounded-xl border border-emerald-200 bg-white px-4 py-3 text-xs font-semibold text-[#16A34A] shadow-lg"
+          aria-live="polite"
+          className="no-print fixed bottom-[max(1rem,env(safe-area-inset-bottom))] left-3 right-3 z-50 flex items-center gap-2.5 rounded-xl border border-emerald-200 bg-white px-4 py-3 text-sm font-semibold text-[#16A34A] shadow-xl sm:bottom-5 sm:left-auto sm:right-5 sm:max-w-md"
         >
           <CheckCircle2 className="h-4 w-4 shrink-0" />
           <span>{toastMessage}</span>

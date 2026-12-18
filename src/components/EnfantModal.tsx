@@ -1,5 +1,5 @@
 import React, {useMemo, useState} from 'react';
-import {CalendarCheck2, X} from 'lucide-react';
+import {AlertCircle, CalendarCheck2, X} from 'lucide-react';
 import type {Enfant, SexeEnfant, Vaccin} from '../types/vaccitrack';
 import {addDaysToDateString, formatDateFR} from '../utils/dates';
 import {ConfirmDialog} from './ConfirmDialog';
@@ -33,7 +33,7 @@ export const EnfantModal: React.FC<EnfantModalProps> = ({
   const [quartier, setQuartier] = useState(initialEnfant?.quartier || '');
   const [error, setError] = useState('');
   const [saving, setSaving] = useState(false);
-  const [confirmEditOpen, setConfirmEditOpen] = useState(false);
+  const [confirmSaveOpen, setConfirmSaveOpen] = useState(false);
 
   const calendrierVaccinal = useMemo(() => {
     if (!dateNaissance) return [];
@@ -62,7 +62,7 @@ export const EnfantModal: React.FC<EnfantModalProps> = ({
         },
         initialEnfant?.id
       );
-      setConfirmEditOpen(false);
+      setConfirmSaveOpen(false);
       onClose();
     } catch (err) {
       setError(
@@ -70,7 +70,7 @@ export const EnfantModal: React.FC<EnfantModalProps> = ({
           ? err.message
           : 'Erreur lors de l’enregistrement du dossier.'
       );
-      setConfirmEditOpen(false);
+      setConfirmSaveOpen(false);
     } finally {
       setSaving(false);
     }
@@ -92,12 +92,7 @@ export const EnfantModal: React.FC<EnfantModalProps> = ({
       return;
     }
 
-    if (initialEnfant?.id) {
-      setConfirmEditOpen(true);
-      return;
-    }
-
-    await executeSave();
+    setConfirmSaveOpen(true);
   };
 
   return (
@@ -107,7 +102,7 @@ export const EnfantModal: React.FC<EnfantModalProps> = ({
       aria-modal="true"
       aria-labelledby="enfant-modal-title"
     >
-      <div className="relative max-h-[92vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-[#E2E8F0] bg-white">
+      <div className="relative max-h-[calc(100dvh-2rem)] w-full max-w-2xl overflow-y-auto rounded-2xl border border-[#E2E8F0] bg-white">
         <button
           type="button"
           onClick={onClose}
@@ -128,10 +123,11 @@ export const EnfantModal: React.FC<EnfantModalProps> = ({
           </h2>
         </div>
 
-        <form onSubmit={handleSubmit} className="p-6 space-y-5">
+        <form onSubmit={handleSubmit} className="space-y-5 p-4 sm:p-6">
           {error && (
-            <div className="rounded-lg border border-red-200 bg-red-50 px-3.5 py-2.5 text-xs font-medium text-[#DC2626]">
-              {error}
+            <div role="alert" className="flex items-start gap-2 rounded-lg border border-red-200 bg-red-50 px-3.5 py-2.5 text-xs font-medium text-[#DC2626]">
+              <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
+              <span>{error}</span>
             </div>
           )}
 
@@ -277,18 +273,18 @@ export const EnfantModal: React.FC<EnfantModalProps> = ({
             </div>
           )}
 
-          <div className="flex items-center justify-end gap-3 border-t border-[#E2E8F0] pt-4">
+          <div className="flex flex-col-reverse gap-2 border-t border-[#E2E8F0] pt-4 sm:flex-row sm:items-center sm:justify-end sm:gap-3">
             <button
               type="button"
               onClick={onClose}
-              className="rounded-lg border border-[#E2E8F0] bg-white px-4 py-2 text-sm font-medium text-[#64748B] hover:bg-slate-50"
+              className="w-full rounded-lg border border-[#E2E8F0] bg-white px-4 py-2 text-sm font-medium text-[#64748B] hover:bg-slate-50 sm:w-auto"
             >
               Annuler
             </button>
             <button
               type="submit"
               disabled={saving}
-              className="rounded-lg bg-[#0D9488] px-5 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#0F766E] disabled:opacity-50"
+              className="w-full rounded-lg bg-[#0D9488] px-5 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#0F766E] disabled:opacity-50 sm:w-auto"
             >
               {saving
                 ? 'Enregistrement...'
@@ -301,14 +297,24 @@ export const EnfantModal: React.FC<EnfantModalProps> = ({
       </div>
 
       <ConfirmDialog
-        open={confirmEditOpen}
-        title="Confirmer la modification"
-        message={`Voulez-vous vraiment modifier le dossier de ${nom} ${prenom} ? Si la date de naissance a changé, le calendrier vaccinal associé sera recalculé.`}
-        confirmLabel="Confirmer la modification"
+        open={confirmSaveOpen}
+        title={
+          initialEnfant
+            ? 'Confirmer la modification'
+            : 'Confirmer l’ajout de l’enfant'
+        }
+        message={
+          initialEnfant
+            ? `Voulez-vous vraiment modifier le dossier de ${nom} ${prenom} ? Si la date de naissance a changé, le calendrier vaccinal associé sera recalculé.`
+            : `Confirmer l’enregistrement de ${nom} ${prenom} ? Le calendrier vaccinal sera généré automatiquement.`
+        }
+        confirmLabel={
+          initialEnfant ? 'Confirmer la modification' : 'Confirmer l’ajout'
+        }
         variant="primary"
         busy={saving}
         onConfirm={executeSave}
-        onCancel={() => setConfirmEditOpen(false)}
+        onCancel={() => setConfirmSaveOpen(false)}
       />
     </div>
   );

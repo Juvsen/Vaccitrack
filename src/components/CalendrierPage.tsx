@@ -50,6 +50,9 @@ export const CalendrierPage: React.FC<CalendrierPageProps> = ({
   const [pendingDeleteCode, setPendingDeleteCode] = useState<string | null>(
     null
   );
+  const [pendingSaveVaccin, setPendingSaveVaccin] = useState<Vaccin | null>(
+    null
+  );
   const [pendingImport, setPendingImport] = useState<{
     type: 'schedule' | 'dataset';
     vaccins?: Vaccin[];
@@ -108,29 +111,40 @@ export const CalendrierPage: React.FC<CalendrierPageProps> = ({
       return;
     }
 
+    setPendingSaveVaccin({
+      code: code.trim().toUpperCase(),
+      nom: nom.trim(),
+      ageRecommandeJours: parsedDays,
+      dose: dose.trim() || 'Dose',
+      maladiesVisees: maladiesVisees.trim() || 'Selon protocole PEV',
+      ordre: editing?.ordre ?? vaccins.length + 1,
+      prerequisCode: prerequisCode.trim().toUpperCase() || undefined,
+      intervalleMinJours:
+        parsedInterval && !isNaN(parsedInterval) ? parsedInterval : undefined,
+      disponible,
+    });
+  };
+
+  const confirmSaveVaccin = async () => {
+    if (!pendingSaveVaccin) return;
+    setBusy(true);
     try {
-      await onSaveVaccin({
-        code: code.trim().toUpperCase(),
-        nom: nom.trim(),
-        ageRecommandeJours: parsedDays,
-        dose: dose.trim() || 'Dose',
-        maladiesVisees: maladiesVisees.trim() || 'Selon protocole PEV',
-        ordre: editing?.ordre ?? vaccins.length + 1,
-        prerequisCode: prerequisCode.trim().toUpperCase() || undefined,
-        intervalleMinJours:
-          parsedInterval && !isNaN(parsedInterval) ? parsedInterval : undefined,
-        disponible,
-      });
+      await onSaveVaccin(pendingSaveVaccin);
       setShowVaccinForm(false);
+      setPendingSaveVaccin(null);
       setFeedback({
         type: 'ok',
-        text: 'Calendrier officiel mis à jour et rendez-vous recalculés.',
+        text: editing
+          ? `Vaccin ${pendingSaveVaccin.code} modifié. Calendrier et rendez-vous recalculés.`
+          : `Vaccin ${pendingSaveVaccin.code} ajouté au calendrier officiel.`,
       });
     } catch (err) {
       setFeedback({
         type: 'err',
         text: err instanceof Error ? err.message : 'Erreur de mise à jour.',
       });
+    } finally {
+      setBusy(false);
     }
   };
 
@@ -297,12 +311,18 @@ export const CalendrierPage: React.FC<CalendrierPageProps> = ({
 
       {feedback && (
         <div
+          role={feedback.type === 'err' ? 'alert' : 'status'}
           className={`rounded-xl border px-4 py-3 text-xs font-medium ${
             feedback.type === 'ok'
-              ? 'border-emerald-200 bg-emerald-50 text-[#16A34A]'
-              : 'border-red-200 bg-red-50 text-[#DC2626]'
+              ? 'flex items-center gap-2 border-emerald-200 bg-emerald-50 text-[#16A34A]'
+              : 'flex items-center gap-2 border-red-200 bg-red-50 text-[#DC2626]'
           }`}
         >
+          {feedback.type === 'ok' ? (
+            <CheckCircle2 className="h-4 w-4 shrink-0" />
+          ) : (
+            <XCircle className="h-4 w-4 shrink-0" />
+          )}
           {feedback.text}
         </div>
       )}
@@ -398,7 +418,7 @@ export const CalendrierPage: React.FC<CalendrierPageProps> = ({
       {showVaccinForm && (
         <form
           onSubmit={handleSaveVaccinSubmit}
-          className="rounded-xl border border-[#0D9488] bg-white p-6 space-y-4"
+          className="rounded-xl border border-[#0D9488] bg-white p-4 space-y-4 sm:p-6"
         >
           <h3 className="font-display text-base font-bold text-[#1E293B]">
             {editing
@@ -534,6 +554,21 @@ export const CalendrierPage: React.FC<CalendrierPageProps> = ({
           </div>
         </form>
       )}
+
+      <ConfirmDialog
+        open={Boolean(pendingSaveVaccin)}
+        title={editing ? 'Confirmer la modification' : 'Confirmer l’ajout'}
+        message={
+          pendingSaveVaccin
+            ? `Confirmer ${editing ? 'la modification' : 'l’ajout'} du vaccin ${pendingSaveVaccin.code} (${pendingSaveVaccin.nom}) au calendrier officiel ? Les rendez-vous concernés seront recalculés.`
+            : ''
+        }
+        confirmLabel={editing ? 'Confirmer la modification' : 'Confirmer l’ajout'}
+        variant="primary"
+        busy={busy}
+        onConfirm={confirmSaveVaccin}
+        onCancel={() => setPendingSaveVaccin(null)}
+      />
 
       <ConfirmDialog
         open={Boolean(pendingDeleteCode)}

@@ -1,5 +1,5 @@
 import React, {useState} from 'react';
-import {KeyRound, Lock, ShieldCheck} from 'lucide-react';
+import {AlertCircle, KeyRound, Lock, ShieldCheck} from 'lucide-react';
 import {savePin} from '../utils/crypto';
 import {ConfirmDialog} from './ConfirmDialog';
 
@@ -15,12 +15,14 @@ export const ParametresPage: React.FC<ParametresPageProps> = ({
   const [newPin, setNewPin] = useState('');
   const [confirmPin, setConfirmPin] = useState('');
   const [pinError, setPinError] = useState('');
+  const [saveError, setSaveError] = useState('');
   const [confirmSaveOpen, setConfirmSaveOpen] = useState(false);
   const [saving, setSaving] = useState(false);
 
   const handleRequestPinSave = (e: React.FormEvent) => {
     e.preventDefault();
     setPinError('');
+    setSaveError('');
     if (!/^\d{4}$/.test(newPin)) {
       setPinError('Le code PIN doit comporter exactement 4 chiffres.');
       return;
@@ -34,12 +36,17 @@ export const ParametresPage: React.FC<ParametresPageProps> = ({
 
   const handleConfirmPinSave = async () => {
     setSaving(true);
+    setSaveError('');
     try {
       await savePin(newPin);
       setNewPin('');
       setConfirmPin('');
       setConfirmSaveOpen(false);
       onNotify('Le code PIN médical a été mis à jour.');
+    } catch (err) {
+      setSaveError(
+        err instanceof Error ? err.message : 'Mise à jour du code PIN impossible.'
+      );
     } finally {
       setSaving(false);
     }
@@ -133,7 +140,10 @@ export const ParametresPage: React.FC<ParametresPageProps> = ({
           </div>
 
           {pinError && (
-            <p className="text-xs font-medium text-[#DC2626]">{pinError}</p>
+            <p role="alert" className="flex items-center gap-2 text-xs font-medium text-[#DC2626]">
+              <AlertCircle className="h-4 w-4 shrink-0" />
+              {pinError}
+            </p>
           )}
 
           <button
@@ -152,8 +162,12 @@ export const ParametresPage: React.FC<ParametresPageProps> = ({
         confirmLabel="Confirmer la modification"
         variant="primary"
         busy={saving}
+        error={saveError}
         onConfirm={handleConfirmPinSave}
-        onCancel={() => setConfirmSaveOpen(false)}
+        onCancel={() => {
+          setConfirmSaveOpen(false);
+          setSaveError('');
+        }}
       />
     </div>
   );

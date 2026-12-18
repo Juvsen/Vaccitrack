@@ -5,6 +5,8 @@ interface BeforeInstallPromptEvent extends Event {
   userChoice: Promise<{outcome: 'accepted' | 'dismissed'; platform: string}>;
 }
 
+type NavigatorWithStandalone = Navigator & {standalone?: boolean};
+
 export function usePWAInstall() {
   const [deferredPrompt, setDeferredPrompt] =
     useState<BeforeInstallPromptEvent | null>(null);
@@ -14,12 +16,15 @@ export function usePWAInstall() {
   useEffect(() => {
     const isStandalone =
       window.matchMedia('(display-mode: standalone)').matches ||
-      (window.navigator as unknown as {standalone?: boolean}).standalone ===
-        true;
+      (window.navigator as NavigatorWithStandalone).standalone === true;
     setIsInstalled(isStandalone);
 
     const ua = window.navigator.userAgent.toLowerCase();
-    setIsIOS(/iphone|ipad|ipod/.test(ua));
+    const isAppleMobile =
+      /iphone|ipad|ipod/.test(ua) ||
+      (window.navigator.platform === 'MacIntel' &&
+        window.navigator.maxTouchPoints > 1);
+    setIsIOS(isAppleMobile);
 
     const handleBeforeInstallPrompt = (e: Event) => {
       e.preventDefault();
@@ -45,14 +50,13 @@ export function usePWAInstall() {
 
   const install = async () => {
     if (!deferredPrompt) return false;
-    await deferredPrompt.prompt();
-    const {outcome} = await deferredPrompt.userChoice;
-    if (outcome === 'accepted') {
-      setIsInstalled(true);
+    try {
+      await deferredPrompt.prompt();
+      const {outcome} = await deferredPrompt.userChoice;
+      return outcome === 'accepted';
+    } finally {
       setDeferredPrompt(null);
-      return true;
     }
-    return false;
   };
 
   return {

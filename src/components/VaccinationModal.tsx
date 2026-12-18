@@ -3,6 +3,7 @@ import {AlertCircle, CheckCircle2, Info, Syringe, X} from 'lucide-react';
 import type {Administration, Enfant, Vaccin} from '../types/vaccitrack';
 import {evaluateVaccinEligibility} from '../services/vaccineLogic';
 import {diffDays, formatAgeFromDays, formatDateFR} from '../utils/dates';
+import {ConfirmDialog} from './ConfirmDialog';
 
 interface VaccinationModalProps {
   enfants: Enfant[];
@@ -33,6 +34,7 @@ export const VaccinationModal: React.FC<VaccinationModalProps> = ({
   const [agent, setAgent] = useState<string>('Inf. Konan A.');
   const [error, setError] = useState<string>('');
   const [saving, setSaving] = useState<boolean>(false);
+  const [confirmSaveOpen, setConfirmSaveOpen] = useState(false);
 
   const selectedEnfant = useMemo(
     () => enfants.find((e) => e.id === enfantId) || null,
@@ -127,7 +129,30 @@ export const VaccinationModal: React.FC<VaccinationModalProps> = ({
     ? diffDays(date || referenceDateISO, selectedEnfant.dateNaissance)
     : 0;
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const executeSave = async () => {
+    setSaving(true);
+    try {
+      await onSave({
+        enfantId,
+        codeVaccin,
+        date,
+        lot: lot.trim().toUpperCase(),
+        agent: agent.trim(),
+      });
+      setConfirmSaveOpen(false);
+      onClose();
+    } catch (err) {
+      setError(
+        err instanceof Error
+          ? err.message
+          : 'Erreur lors de la saisie de la vaccination.'
+      );
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (saving) return;
     setError('');
@@ -159,25 +184,7 @@ export const VaccinationModal: React.FC<VaccinationModalProps> = ({
       return;
     }
 
-    setSaving(true);
-    try {
-      await onSave({
-        enfantId,
-        codeVaccin,
-        date,
-        lot: lot.trim().toUpperCase(),
-        agent: agent.trim(),
-      });
-      onClose();
-    } catch (err) {
-      setError(
-        err instanceof Error
-          ? err.message
-          : 'Erreur lors de la saisie de la vaccination.'
-      );
-    } finally {
-      setSaving(false);
-    }
+    setConfirmSaveOpen(true);
   };
 
   return (
@@ -187,7 +194,7 @@ export const VaccinationModal: React.FC<VaccinationModalProps> = ({
       aria-modal="true"
       aria-labelledby="vaccin-modal-title"
     >
-      <div className="relative w-full max-w-lg rounded-2xl border border-[#E2E8F0] bg-white">
+      <div className="relative max-h-[calc(100dvh-2rem)] w-full max-w-lg overflow-y-auto rounded-2xl border border-[#E2E8F0] bg-white">
         <button
           type="button"
           onClick={onClose}
@@ -214,7 +221,7 @@ export const VaccinationModal: React.FC<VaccinationModalProps> = ({
           </div>
         </div>
 
-        <form onSubmit={handleSubmit} className="p-6 space-y-4">
+        <form onSubmit={handleSubmit} className="space-y-4 p-4 sm:p-6">
           {error && (
             <div
               role="alert"
@@ -377,11 +384,11 @@ export const VaccinationModal: React.FC<VaccinationModalProps> = ({
             />
           </div>
 
-          <div className="flex items-center justify-end gap-3 border-t border-[#E2E8F0] pt-4">
+          <div className="flex flex-col-reverse gap-2 border-t border-[#E2E8F0] pt-4 sm:flex-row sm:items-center sm:justify-end sm:gap-3">
             <button
               type="button"
               onClick={onClose}
-              className="rounded-lg border border-[#E2E8F0] bg-white px-4 py-2 text-sm font-medium text-[#64748B] hover:bg-slate-50"
+              className="w-full rounded-lg border border-[#E2E8F0] bg-white px-4 py-2 text-sm font-medium text-[#64748B] hover:bg-slate-50 sm:w-auto"
             >
               Annuler
             </button>
@@ -393,13 +400,27 @@ export const VaccinationModal: React.FC<VaccinationModalProps> = ({
                 !selectedEvaluation?.eligible ||
                 enfants.length === 0
               }
-              className="rounded-lg bg-[#0D9488] px-5 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#0F766E] disabled:opacity-50"
+              className="w-full rounded-lg bg-[#0D9488] px-5 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#0F766E] disabled:opacity-50 sm:w-auto"
             >
               {saving ? 'Enregistrement...' : 'Valider la vaccination'}
             </button>
           </div>
         </form>
       </div>
+      <ConfirmDialog
+        open={confirmSaveOpen}
+        title="Confirmer la vaccination"
+        message={`Confirmer l’administration de ${codeVaccin} pour ${
+          selectedEnfant
+            ? `${selectedEnfant.nom} ${selectedEnfant.prenom}`
+            : 'cet enfant'
+        } le ${formatDateFR(date)} ?`}
+        confirmLabel="Confirmer la vaccination"
+        variant="primary"
+        busy={saving}
+        onConfirm={executeSave}
+        onCancel={() => setConfirmSaveOpen(false)}
+      />
     </div>
   );
 };

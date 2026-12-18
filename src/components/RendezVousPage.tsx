@@ -57,6 +57,7 @@ export const RendezVousPage: React.FC<RendezVousPageProps> = ({
     null
   );
   const [deleting, setDeleting] = useState(false);
+  const [deleteError, setDeleteError] = useState('');
 
   const grouped = useMemo(
     () =>
@@ -117,6 +118,11 @@ export const RendezVousPage: React.FC<RendezVousPageProps> = ({
     try {
       await onDeleteRendezVous(pendingDelete.rendezVousId);
       setPendingDelete(null);
+      setDeleteError('');
+    } catch (err) {
+      setDeleteError(
+        err instanceof Error ? err.message : 'Suppression impossible.'
+      );
     } finally {
       setDeleting(false);
     }
@@ -302,7 +308,10 @@ export const RendezVousPage: React.FC<RendezVousPageProps> = ({
                       {item.rendezVousId && item.statutEffectif !== 'fait' && (
                         <button
                           type="button"
-                          onClick={() => setPendingDelete(item)}
+                          onClick={() => {
+                            setDeleteError('');
+                            setPendingDelete(item);
+                          }}
                           aria-label={`Supprimer le rendez-vous ${item.vaccin.code}`}
                           className="inline-flex items-center gap-1 rounded-lg border border-transparent px-2 py-1.5 text-xs font-medium text-[#64748B] transition-colors hover:border-red-200 hover:bg-red-50 hover:text-[#DC2626]"
                         >
@@ -332,8 +341,12 @@ export const RendezVousPage: React.FC<RendezVousPageProps> = ({
         }
         confirmLabel="Confirmer la suppression"
         busy={deleting}
+        error={deleteError}
         onConfirm={confirmDelete}
-        onCancel={() => setPendingDelete(null)}
+        onCancel={() => {
+          setPendingDelete(null);
+          setDeleteError('');
+        }}
       />
     </div>
   );

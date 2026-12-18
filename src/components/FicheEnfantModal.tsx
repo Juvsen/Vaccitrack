@@ -45,6 +45,7 @@ export const FicheEnfantModal: React.FC<FicheEnfantModalProps> = ({
 }) => {
   const [confirmDeleteOpen, setConfirmDeleteOpen] = useState(false);
   const [deleting, setDeleting] = useState(false);
+  const [deleteError, setDeleteError] = useState('');
 
   const views = useMemo(
     () =>
@@ -72,6 +73,11 @@ export const FicheEnfantModal: React.FC<FicheEnfantModalProps> = ({
     try {
       await onDelete(enfant);
       setConfirmDeleteOpen(false);
+      setDeleteError('');
+    } catch (err) {
+      setDeleteError(
+        err instanceof Error ? err.message : 'Suppression impossible.'
+      );
     } finally {
       setDeleting(false);
     }
@@ -143,7 +149,10 @@ export const FicheEnfantModal: React.FC<FicheEnfantModalProps> = ({
             </button>
             <button
               type="button"
-              onClick={() => setConfirmDeleteOpen(true)}
+              onClick={() => {
+                setDeleteError('');
+                setConfirmDeleteOpen(true);
+              }}
               className="flex items-center gap-1.5 rounded-lg border border-red-200 bg-white px-3 py-2 text-xs font-medium text-[#DC2626] hover:bg-red-50 whitespace-nowrap shrink-0"
             >
               <Trash2 className="h-3.5 w-3.5" />
@@ -334,8 +343,12 @@ export const FicheEnfantModal: React.FC<FicheEnfantModalProps> = ({
         message={`Voulez-vous vraiment supprimer le dossier de ${enfant.nom} ${enfant.prenom} ? Cette action entraînera la suppression définitive de toutes ses vaccinations et rendez-vous associés.`}
         confirmLabel="Confirmer la suppression"
         busy={deleting}
+        error={deleteError}
         onConfirm={handleConfirmDelete}
-        onCancel={() => setConfirmDeleteOpen(false)}
+        onCancel={() => {
+          setConfirmDeleteOpen(false);
+          setDeleteError('');
+        }}
       />
     </div>
   );

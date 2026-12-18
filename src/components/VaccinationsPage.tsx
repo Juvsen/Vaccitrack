@@ -27,6 +27,7 @@ export const VaccinationsPage: React.FC<VaccinationsPageProps> = ({
     enfantLabel: string;
   } | null>(null);
   const [deleting, setDeleting] = useState(false);
+  const [deleteError, setDeleteError] = useState('');
 
   const enfantById = useMemo(
     () => new Map(enfants.map((e) => [e.id, e])),
@@ -56,6 +57,11 @@ export const VaccinationsPage: React.FC<VaccinationsPageProps> = ({
     try {
       await onDeleteAdministration(pendingDelete.adm.id);
       setPendingDelete(null);
+      setDeleteError('');
+    } catch (err) {
+      setDeleteError(
+        err instanceof Error ? err.message : 'Suppression impossible.'
+      );
     } finally {
       setDeleting(false);
     }
@@ -177,9 +183,10 @@ export const VaccinationsPage: React.FC<VaccinationsPageProps> = ({
                       <td className="px-5 py-3.5 text-right">
                         <button
                           type="button"
-                          onClick={() =>
-                            setPendingDelete({adm, enfantLabel})
-                          }
+                          onClick={() => {
+                            setDeleteError('');
+                            setPendingDelete({adm, enfantLabel});
+                          }}
                           aria-label={`Supprimer la vaccination ${adm.codeVaccin} de ${enfantLabel}`}
                           className="inline-flex items-center gap-1 rounded-lg border border-transparent px-2.5 py-1.5 text-xs font-medium text-[#64748B] transition-colors hover:border-red-200 hover:bg-red-50 hover:text-[#DC2626]"
                         >
@@ -206,8 +213,12 @@ export const VaccinationsPage: React.FC<VaccinationsPageProps> = ({
         }
         confirmLabel="Confirmer la suppression"
         busy={deleting}
+        error={deleteError}
         onConfirm={confirmDelete}
-        onCancel={() => setPendingDelete(null)}
+        onCancel={() => {
+          setPendingDelete(null);
+          setDeleteError('');
+        }}
       />
     </div>
   );

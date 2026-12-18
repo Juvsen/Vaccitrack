@@ -11,6 +11,21 @@
     font-family: var(--font-sans);
     background-color: #F5F8FA;
     color: #1E293B;
+    min-width: 320px;
+    min-height: 100vh;
+    min-height: 100dvh;
+  }
+
+  #root {
+    min-height: 100vh;
+    min-height: 100dvh;
+  }
+
+  input,
+  select,
+  textarea,
+  button {
+    font: inherit;
   }
 
   h1, h2, h3, h4 {
