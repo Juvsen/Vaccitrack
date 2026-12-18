@@ -1,9 +1,9 @@
-import tailwindcss from '@tailwindcss/vite';
-import react from '@vitejs/plugin-react';
-import fs from 'fs';
-import path from 'path';
-import {defineConfig} from 'vite';
-import {VitePWA} from 'vite-plugin-pwa';
+import tailwindcss from "@tailwindcss/vite";
+import react from "@vitejs/plugin-react";
+import fs from "fs";
+import path from "path";
+import { defineConfig } from "vite";
+import { VitePWA } from "vite-plugin-pwa";
 
 export default defineConfig(() => {
   return {
@@ -11,48 +11,48 @@ export default defineConfig(() => {
       react(),
       tailwindcss(),
       VitePWA({
-        registerType: 'autoUpdate',
-        includeAssets: ['icon.svg', 'apple-touch-icon.png', 'donnees.json'],
+        registerType: "autoUpdate",
+        includeAssets: ["icon.svg", "apple-touch-icon.png", "donnees.json"],
         manifest: {
-          id: '/',
-          name: 'VacciTrack - Carnet de vaccination numérique',
-          short_name: 'VacciTrack',
+          id: "/",
+          name: "VacciTrack - Carnet de vaccination numérique",
+          short_name: "VacciTrack",
           description:
-            'Carnet de vaccination numérique hors ligne pour le suivi PEV des enfants en centre de santé.',
-          theme_color: '#0D9488',
-          background_color: '#F5F8FA',
-          display: 'standalone',
-          start_url: '/',
-          scope: '/',
+            "Carnet de vaccination numérique hors ligne pour le suivi PEV des enfants en centre de santé.",
+          theme_color: "#0D9488",
+          background_color: "#F5F8FA",
+          display: "standalone",
+          start_url: "/",
+          scope: "/",
           icons: [
             {
-              src: '/pwa-192x192.png',
-              sizes: '192x192',
-              type: 'image/png',
-              purpose: 'any',
+              src: "/pwa-192x192.png",
+              sizes: "192x192",
+              type: "image/png",
+              purpose: "any",
             },
             {
-              src: '/pwa-512x512.png',
-              sizes: '512x512',
-              type: 'image/png',
-              purpose: 'any',
+              src: "/pwa-512x512.png",
+              sizes: "512x512",
+              type: "image/png",
+              purpose: "any",
             },
             {
-              src: '/pwa-maskable-512x512.png',
-              sizes: '512x512',
-              type: 'image/png',
-              purpose: 'maskable',
+              src: "/pwa-maskable-512x512.png",
+              sizes: "512x512",
+              type: "image/png",
+              purpose: "maskable",
             },
           ],
         },
         workbox: {
-          globPatterns: ['**/*.{js,css,html,ico,png,svg,json,woff,woff2}'],
+          globPatterns: ["**/*.{js,css,html,ico,png,svg,json,woff,woff2}"],
           runtimeCaching: [
             {
               urlPattern: /^https:\/\/fonts\.googleapis\.com\/.*/i,
-              handler: 'CacheFirst',
+              handler: "CacheFirst",
               options: {
-                cacheName: 'google-fonts-cache',
+                cacheName: "google-fonts-cache",
                 expiration: {
                   maxEntries: 10,
                   maxAgeSeconds: 60 * 60 * 24 * 365,
@@ -64,9 +64,9 @@ export default defineConfig(() => {
             },
             {
               urlPattern: /^https:\/\/fonts\.gstatic\.com\/.*/i,
-              handler: 'CacheFirst',
+              handler: "CacheFirst",
               options: {
-                cacheName: 'gstatic-fonts-cache',
+                cacheName: "gstatic-fonts-cache",
                 expiration: {
                   maxEntries: 10,
                   maxAgeSeconds: 60 * 60 * 24 * 365,
@@ -80,40 +80,41 @@ export default defineConfig(() => {
         },
         devOptions: {
           enabled: true,
-          type: 'module',
+          type: "module",
         },
       }),
       // Copies src/assets into dist/ so root-relative URLs like
       // "/src/assets/images/..." (e.g. generate_image output) still resolve
       // in production builds. Do not remove.
       {
-        name: 'copy-unbundled-src-assets',
-        apply: 'build',
+        name: "copy-unbundled-src-assets",
+        apply: "build",
         closeBundle(error?: Error): void {
           if (error) {
             return;
           }
-          const distDir = path.resolve(import.meta.dirname, 'dist');
-          const srcAssets = path.resolve(import.meta.dirname, 'src/assets');
-          const distAssets = path.resolve(distDir, 'src/assets');
+          const distDir = path.resolve(import.meta.dirname, "dist");
+          const srcAssets = path.resolve(import.meta.dirname, "src/assets");
+          const distAssets = path.resolve(distDir, "src/assets");
           if (fs.existsSync(distDir) && fs.existsSync(srcAssets)) {
-            fs.cpSync(srcAssets, distAssets, {recursive: true, force: true});
+            fs.cpSync(srcAssets, distAssets, { recursive: true, force: true });
           }
         },
       },
     ],
     optimizeDeps: {
-      include: ['react', 'react-dom', 'react-dom/client', 'lucide-react'],
+      include: ["react", "react-dom", "react-dom/client", "lucide-react"],
     },
     resolve: {
-      dedupe: ['react', 'react-dom'],
+      dedupe: ["react", "react-dom"],
       alias: {
-        '@': path.resolve(import.meta.dirname, '.'),
+        "@": path.resolve(import.meta.dirname, "."),
       },
     },
     server: {
-      hmr: process.env.DISABLE_HMR !== 'true',
-      watch: process.env.DISABLE_HMR === 'true' ? null : {},
+      hmr: process.env.DISABLE_HMR !== "true",
+      watch: process.env.DISABLE_HMR === "true" ? null : {},
     },
+    base: '/Vaccitrack/',
   };
 });
