@@ -1,0 +1,286 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#0D9488">
+    <meta name="description"
+        content="VacciTrack : carnet de vaccination numérique pour le suivi des enfants.">
+
+    <title>VacciTrack | Tableau de bord</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="manifest" href="manifest.json">
+
+    <script src="js/app.js" defer></script>
+</head>
+
+<body>
+
+    <div class="app-container">
+
+        <!-- BARRE LATERALE -->
+        <aside class="sidebar">
+
+            <div class="logo">
+                <div class="logo-icon">✚</div>
+                <div>
+                    <h2>VacciTrack</h2>
+                    <span>Carnet numérique</span>
+                </div>
+            </div>
+
+            <div class="menu-title">MENU PRINCIPAL</div>
+
+            <nav class="navigation">
+
+                <button class="nav-link active" data-page="dashboard">
+                    <span>▦</span> Tableau de bord
+                </button>
+
+                <button class="nav-link" data-page="enfants">
+                    <span>♙</span> Enfants
+                </button>
+
+                <button class="nav-link" data-page="vaccinations">
+                    <span>✚</span> Vaccinations
+                </button>
+
+                <button class="nav-link" data-page="rendezvous">
+                    <span>▣</span> Rendez-vous
+                </button>
+
+                <button class="nav-link" data-page="statistiques">
+                    <span>▥</span> Statistiques
+                </button>
+
+            </nav>
+
+            <div class="sidebar-bottom">
+                <div class="user-avatar">AS</div>
+                <div class="user-info">
+                    <strong>Agent de santé</strong>
+                    <span>Personnel médical</span>
+                </div>
+            </div>
+
+        </aside>
+
+
+        <!-- CONTENU PRINCIPAL -->
+        <main class="main-content">
+
+            <!-- EN-TETE -->
+            <header class="topbar">
+
+                <div>
+                    <h1 id="page-title">Tableau de bord</h1>
+                    <p>Bienvenue sur votre espace de gestion.</p>
+                </div>
+
+                <div class="topbar-right">
+                    <div class="today-date" id="current-date"></div>
+                    <div class="notification">♧</div>
+                </div>
+
+            </header>
+
+
+            <!-- PAGE TABLEAU DE BORD -->
+            <section class="page active" id="dashboard">
+
+                <div class="welcome-card">
+                    <div>
+                        <span>ESPACE DE GESTION</span>
+                        <h2>Bienvenue sur VacciTrack !</h2>
+                        <p>
+                            Suivez les vaccinations des enfants
+                            et gérez leurs prochains rendez-vous.
+                        </p>
+                    </div>
+                    <div class="welcome-icon">✚</div>
+                </div>
+
+
+                <!-- CARTES STATISTIQUES -->
+                <div class="stats-grid">
+
+                    <div class="stat-card">
+                        <div class="stat-icon blue">♙</div>
+                        <p>Enfants enregistrés</p>
+                        <h2>0</h2>
+                        <span>Total des enfants</span>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon green">✓</div>
+                        <p>Vaccinations effectuées</p>
+                        <h2>0</h2>
+                        <span>Doses administrées</span>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon orange">▣</div>
+                        <p>Rendez-vous à venir</p>
+                        <h2>0</h2>
+                        <span>Vaccinations prévues</span>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon red">!</div>
+                        <p>Vaccinations en retard</p>
+                        <h2>0</h2>
+                        <span>À suivre rapidement</span>
+                    </div>
+
+                </div>
+
+
+                <!-- CONTENU DU TABLEAU DE BORD -->
+                <div class="dashboard-grid">
+
+                    <div class="content-card">
+
+                        <div class="card-header">
+                            <div>
+                                <h3>Prochains rendez-vous</h3>
+                                <p>Suivi des vaccinations programmées</p>
+                            </div>
+                            <button class="text-button"
+                                data-page="rendezvous">
+                                Voir tout
+                            </button>
+                        </div>
+
+                        <div class="empty-state">
+                            <div>▣</div>
+                            <p>Aucun rendez-vous enregistré.</p>
+                        </div>
+
+                    </div>
+
+
+                    <div class="content-card">
+
+                        <div class="card-header">
+                            <div>
+                                <h3>Alertes de retard</h3>
+                                <p>Vaccinations nécessitant un suivi</p>
+                            </div>
+                        </div>
+
+                        <div class="empty-state">
+                            <div>✓</div>
+                            <p>Aucun retard à signaler.</p>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- PAGE ENFANTS -->
+            <section class="page" id="enfants">
+
+                <div class="section-heading">
+                    <div>
+                        <h2>Gestion des enfants</h2>
+                        <p>Enregistrer et consulter les dossiers des enfants.</p>
+                    </div>
+
+                    <button class="primary-button">
+                        + Ajouter un enfant
+                    </button>
+                </div>
+
+                <div class="content-card">
+                    <div class="empty-state">
+                        <div>♙</div>
+                        <p>Aucun enfant enregistré pour le moment.</p>
+                    </div>
+                </div>
+
+            </section>
+
+
+            <!-- PAGE VACCINATIONS -->
+            <section class="page" id="vaccinations">
+
+                <div class="section-heading">
+                    <div>
+                        <h2>Vaccinations</h2>
+                        <p>Consulter et enregistrer les vaccinations.</p>
+                    </div>
+
+                    <button class="primary-button">
+                        + Nouvelle vaccination
+                    </button>
+                </div>
+
+                <div class="content-card">
+                    <div class="empty-state">
+                        <div>✚</div>
+                        <p>Aucune vaccination enregistrée.</p>
+                    </div>
+                </div>
+
+            </section>
+
+
+            <!-- PAGE RENDEZ-VOUS -->
+            <section class="page" id="rendezvous">
+
+                <div class="section-heading">
+                    <div>
+                        <h2>Gestion des rendez-vous</h2>
+                        <p>Consulter les rendez-vous des enfants.</p>
+                    </div>
+                </div>
+
+                <div class="content-card">
+                    <div class="empty-state">
+                        <div>▣</div>
+                        <p>Aucun rendez-vous disponible.</p>
+                    </div>
+                </div>
+
+            </section>
+
+
+            <!-- PAGE STATISTIQUES -->
+            <section class="page" id="statistiques">
+
+                <div class="section-heading">
+                    <div>
+                        <h2>Statistiques</h2>
+                        <p>Suivi mensuel des vaccinations et de la couverture.</p>
+                    </div>
+                </div>
+
+                <div class="content-card">
+                    <div class="empty-state">
+                        <div>▥</div>
+                        <p>Les statistiques seront disponibles après les premiers enregistrements.</p>
+                    </div>
+                </div>
+
+            </section>
+
+
+            <!-- PIED DE PAGE -->
+            <footer class="footer">
+                <p>© 2026 VacciTrack - Carnet de vaccination numérique.</p>
+                <span>Votre santé, notre priorité.</span>
+            </footer>
+
+        </main>
+
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,6 @@
+{
+  "name": "VacciTrack - Carnet de vaccination numérique",
+  "description": "Application hors ligne de suivi vaccinal PEV pour les centres de santé : enregistrement des enfants, calendrier vaccinal modifiable, saisie des doses, liste du jour, alertes de retard et statistiques mensuelles.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
