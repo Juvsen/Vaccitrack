@@ -117,7 +117,7 @@ export async function initializeFromDonneesJson(
 
   db.close();
 
-  const response = await fetch('/donnees.json');
+  const response = await fetch(`${import.meta.env.BASE_URL}donnees.json`);
   if (!response.ok) {
     throw new Error('Impossible de charger le fichier donnees.json.');
   }
