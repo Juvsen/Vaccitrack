@@ -5,6 +5,8 @@ import path from "path";
 import { defineConfig } from "vite";
 import { VitePWA } from "vite-plugin-pwa";
 
+const base = "/Vaccitrack/";
+
 export default defineConfig(() => {
   return {
     plugins: [
@@ -12,33 +14,34 @@ export default defineConfig(() => {
       tailwindcss(),
       VitePWA({
         registerType: "autoUpdate",
-        includeAssets: ["icon.svg", "apple-touch-icon.png", "donnees.json"],
+        includeAssets: ["favicon.png", "apple-touch-icon.png", "donnees.json"],
         manifest: {
-          id: "/",
+          id: base,
           name: "VacciTrack - Carnet de vaccination numérique",
           short_name: "VacciTrack",
           description:
             "Carnet de vaccination numérique hors ligne pour le suivi PEV des enfants en centre de santé.",
+          lang: "fr",
           theme_color: "#0D9488",
           background_color: "#F5F8FA",
           display: "standalone",
-          start_url: "/",
-          scope: "/",
+          start_url: base,
+          scope: base,
           icons: [
             {
-              src: "/pwa-192x192.png",
+              src: `${base}pwa-192x192.png`,
               sizes: "192x192",
               type: "image/png",
               purpose: "any",
             },
             {
-              src: "/pwa-512x512.png",
+              src: `${base}pwa-512x512.png`,
               sizes: "512x512",
               type: "image/png",
               purpose: "any",
             },
             {
-              src: "/pwa-maskable-512x512.png",
+              src: `${base}pwa-maskable-512x512.png`,
               sizes: "512x512",
               type: "image/png",
               purpose: "maskable",
@@ -115,6 +118,6 @@ export default defineConfig(() => {
       hmr: process.env.DISABLE_HMR !== "true",
       watch: process.env.DISABLE_HMR === "true" ? null : {},
     },
-    base: '/Vaccitrack/',
+    base,
   };
 });

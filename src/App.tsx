@@ -8,7 +8,9 @@ import {
   LayoutDashboard,
   Lock,
   Menu,
+  Moon,
   Settings,
+  Sun,
   Syringe,
   Users,
   X,
@@ -75,8 +77,16 @@ export default function App() {
   const [activePage, setActivePage] = useState<PageId>('dashboard');
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
+  const [isDarkTheme, setIsDarkTheme] = useState(
+    () => localStorage.getItem('vaccitrack-theme') === 'dark'
+  );
 
   const referenceDateISO = useMemo(() => getTodayISO(), []);
+
+  useEffect(() => {
+    document.documentElement.classList.toggle('dark', isDarkTheme);
+    localStorage.setItem('vaccitrack-theme', isDarkTheme ? 'dark' : 'light');
+  }, [isDarkTheme]);
 
   const [enfants, setEnfants] = useState<Enfant[]>([]);
   const [vaccins, setVaccins] = useState<Vaccin[]>([]);
@@ -385,6 +395,19 @@ export default function App() {
             <div className="hidden text-xs font-medium text-[#64748B] sm:block">
               {formatLongDateFR(referenceDateISO)}
             </div>
+            <button
+              type="button"
+              onClick={() => setIsDarkTheme((dark) => !dark)}
+              title={isDarkTheme ? 'Activer le thème clair' : 'Activer le thème sombre'}
+              aria-label={isDarkTheme ? 'Activer le thème clair' : 'Activer le thème sombre'}
+              className="rounded-lg border border-[#E2E8F0] bg-white p-2 text-[#64748B] transition-colors hover:border-[#0D9488] hover:text-[#0F766E]"
+            >
+              {isDarkTheme ? (
+                <Sun className="h-4 w-4" />
+              ) : (
+                <Moon className="h-4 w-4" />
+              )}
+            </button>
             <button
               type="button"
               onClick={() => setActivePage('rendezvous')}
