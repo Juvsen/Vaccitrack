@@ -1,0 +1,13 @@
+
+{
+    "name": "VacciTrack - Carnet de vaccination",
+    "short_name": "VacciTrack",
+    "description": "Application de suivi des vaccinations des enfants.",
+    "start_url": "./index.html",
+    "scope": "./",
+    "display": "standalone",
+    "background_color": "#F0FDFA",
+    "theme_color": "#0D9488",
+    "orientation": "portrait",
+    "icons": []
+}

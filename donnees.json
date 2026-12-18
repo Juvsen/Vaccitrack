@@ -1,0 +1,206 @@
+{
+  "calendrierOfficiel": {
+    "source": "Calendrier indicatif PEV (modifiable selon les directives sanitaires)",
+    "version": "2026.2",
+    "vaccins": [
+      {
+        "code": "BCG",
+        "nom": "BCG + polio oral (dose 0)",
+        "ageRecommandeJours": 0,
+        "dose": "Dose 0",
+        "maladiesVisees": "Tuberculose, Poliomyélite",
+        "ordre": 1,
+        "disponible": true
+      },
+      {
+        "code": "PENTA1",
+        "nom": "Pentavalent 1 + polio 1 + pneumocoque 1 + rotavirus 1",
+        "ageRecommandeJours": 42,
+        "dose": "Dose 1",
+        "maladiesVisees": "Diphtérie, Tétanos, Coqueluche, Hépatite B, Hib, Poliomyélite, Pneumocoque, Rotavirus",
+        "ordre": 2,
+        "disponible": true
+      },
+      {
+        "code": "PENTA2",
+        "nom": "Pentavalent 2 + polio 2 + pneumocoque 2 + rotavirus 2",
+        "ageRecommandeJours": 70,
+        "dose": "Dose 2",
+        "maladiesVisees": "Diphtérie, Tétanos, Coqueluche, Hépatite B, Hib, Poliomyélite, Pneumocoque, Rotavirus",
+        "ordre": 3,
+        "prerequisCode": "PENTA1",
+        "intervalleMinJours": 28,
+        "disponible": true
+      },
+      {
+        "code": "PENTA3",
+        "nom": "Pentavalent 3 + polio 3 + pneumocoque 3",
+        "ageRecommandeJours": 98,
+        "dose": "Dose 3",
+        "maladiesVisees": "Diphtérie, Tétanos, Coqueluche, Hépatite B, Hib, Poliomyélite, Pneumocoque",
+        "ordre": 4,
+        "prerequisCode": "PENTA2",
+        "intervalleMinJours": 28,
+        "disponible": true
+      },
+      {
+        "code": "RR-FJ",
+        "nom": "Rougeole-rubéole + fièvre jaune",
+        "ageRecommandeJours": 273,
+        "dose": "Dose unique",
+        "maladiesVisees": "Rougeole, Rubéole, Fièvre jaune",
+        "ordre": 5,
+        "prerequisCode": "PENTA3",
+        "disponible": true
+      }
+    ]
+  },
+  "enfants": [
+    {
+      "id": 1,
+      "nom": "Kouassi",
+      "prenom": "Aya",
+      "sexe": "F",
+      "dateNaissance": "2026-10-01",
+      "nomParent": "Kouassi Marc",
+      "telephone": "07 12 34 56 78",
+      "quartier": "Plateau"
+    },
+    {
+      "id": 2,
+      "nom": "Diallo",
+      "prenom": "Moussa",
+      "sexe": "M",
+      "dateNaissance": "2026-11-06",
+      "nomParent": "Diallo Mariam",
+      "telephone": "05 44 81 20 19",
+      "quartier": "Adjamé"
+    },
+    {
+      "id": 3,
+      "nom": "Bamba",
+      "prenom": "Fatou",
+      "sexe": "F",
+      "dateNaissance": "2026-09-11",
+      "nomParent": "Bamba Ibrahim",
+      "telephone": "01 52 90 33 14",
+      "quartier": "Cocody"
+    },
+    {
+      "id": 4,
+      "nom": "N'Guessan",
+      "prenom": "Kévin",
+      "sexe": "M",
+      "dateNaissance": "2026-03-20",
+      "nomParent": "N'Guessan Clarisse",
+      "telephone": "07 88 15 42 90",
+      "quartier": "Yopougon"
+    },
+    {
+      "id": 5,
+      "nom": "Traoré",
+      "prenom": "Aminata",
+      "sexe": "F",
+      "dateNaissance": "2026-10-09",
+      "nomParent": "Traoré Seydou",
+      "telephone": "05 71 09 64 32",
+      "quartier": "Treichville"
+    },
+    {
+      "id": 6,
+      "nom": "Koné",
+      "prenom": "Yao",
+      "sexe": "M",
+      "dateNaissance": "2026-12-18",
+      "nomParent": "Koné Affoué",
+      "telephone": "07 63 22 18 05",
+      "quartier": "Plateau"
+    }
+  ],
+  "administrations": [
+    {
+      "enfantId": 1,
+      "codeVaccin": "BCG",
+      "date": "2026-10-01",
+      "lot": "BCG-2026-A14",
+      "agent": "Inf. Konan A."
+    },
+    {
+      "enfantId": 1,
+      "codeVaccin": "PENTA1",
+      "date": "2026-11-12",
+      "lot": "PNT-8942-B",
+      "agent": "Inf. Konan A."
+    },
+    {
+      "enfantId": 2,
+      "codeVaccin": "BCG",
+      "date": "2026-11-06",
+      "lot": "BCG-2026-C09",
+      "agent": "Inf. Touré S."
+    },
+    {
+      "enfantId": 3,
+      "codeVaccin": "BCG",
+      "date": "2026-09-12",
+      "lot": "BCG-2026-A08",
+      "agent": "Inf. Konan A."
+    },
+    {
+      "enfantId": 3,
+      "codeVaccin": "PENTA1",
+      "date": "2026-10-23",
+      "lot": "PNT-8901-A",
+      "agent": "Inf. Touré S."
+    },
+    {
+      "enfantId": 3,
+      "codeVaccin": "PENTA2",
+      "date": "2026-11-20",
+      "lot": "PNT-8942-B",
+      "agent": "Inf. Konan A."
+    },
+    {
+      "enfantId": 4,
+      "codeVaccin": "BCG",
+      "date": "2026-03-21",
+      "lot": "BCG-2026-004",
+      "agent": "Inf. Yao D."
+    },
+    {
+      "enfantId": 4,
+      "codeVaccin": "PENTA1",
+      "date": "2026-05-02",
+      "lot": "PNT-7710-C",
+      "agent": "Inf. Yao D."
+    },
+    {
+      "enfantId": 4,
+      "codeVaccin": "PENTA2",
+      "date": "2026-05-30",
+      "lot": "PNT-7804-D",
+      "agent": "Inf. Konan A."
+    },
+    {
+      "enfantId": 4,
+      "codeVaccin": "PENTA3",
+      "date": "2026-06-27",
+      "lot": "PNT-7920-A",
+      "agent": "Inf. Touré S."
+    },
+    {
+      "enfantId": 5,
+      "codeVaccin": "BCG",
+      "date": "2026-10-10",
+      "lot": "BCG-2026-A19",
+      "agent": "Inf. Konan A."
+    },
+    {
+      "enfantId": 5,
+      "codeVaccin": "PENTA1",
+      "date": "2026-11-20",
+      "lot": "PNT-8942-B",
+      "agent": "Inf. Touré S."
+    }
+  ]
+}
